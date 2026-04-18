@@ -1,0 +1,75 @@
+<Window x:Class="HttpMonitorApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="HTTP Monitor" Height="700" Width="1000">
+	<Grid Margin="10">
+		<TabControl>
+			<!-- СЕРВЕР -->
+			<TabItem Header="Сервер">
+				<Grid>
+					<Grid.RowDefinitions>
+						<RowDefinition Height="Auto"/>
+						<RowDefinition Height="*"/>
+					</Grid.RowDefinitions>
+					<StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+						<TextBlock Text="Порт:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+						<TextBox x:Name="txtPort" Text="8080" Width="80" Margin="0,0,10,0"/>
+						<Button x:Name="btnServer" Content="Запустить" Click="BtnServer_Click" Width="100"/>
+					</StackPanel>
+					<TextBox x:Name="txtLog" Grid.Row="1" IsReadOnly="True"
+                             VerticalScrollBarVisibility="Auto" FontFamily="Consolas"/>
+				</Grid>
+			</TabItem>
+
+			<!-- КЛИЕНТ -->
+			<TabItem Header="Клиент">
+				<Grid>
+					<Grid.RowDefinitions>
+						<RowDefinition Height="Auto"/>
+						<RowDefinition Height="Auto"/>
+						<RowDefinition Height="*"/>
+					</Grid.RowDefinitions>
+					<StackPanel Margin="0,0,0,5">
+						<TextBlock Text="URL:" Margin="0,0,0,2"/>
+						<TextBox x:Name="txtUrl" Text="http://localhost:8080/"/>
+					</StackPanel>
+					<StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,5">
+						<TextBlock Text="Метод:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+						<RadioButton x:Name="rbGet" Content="GET" IsChecked="True" GroupName="M" Margin="0,0,10,0"/>
+						<RadioButton x:Name="rbPost" Content="POST" GroupName="M"/>
+						<Button x:Name="btnSend" Content="Отправить" Click="BtnSend_Click" Width="100" Margin="20,0,0,0"/>
+					</StackPanel>
+					<TextBox x:Name="txtBody" Grid.Row="2" Height="80" AcceptsReturn="True"
+                             Text="test" Margin="0,0,0,5" TextWrapping="Wrap"/>
+					<TextBox x:Name="txtResponse" Grid.Row="2" Height="80" IsReadOnly="True"
+                             Margin="0,90,0,0" VerticalScrollBarVisibility="Auto" TextWrapping="Wrap"/>
+				</Grid>
+			</TabItem>
+
+			<!-- СТАТИСТИКА -->
+			<TabItem Header="Статистика">
+				<Grid>
+					<Grid.RowDefinitions>
+						<RowDefinition Height="Auto"/>
+						<RowDefinition Height="*"/>
+					</Grid.RowDefinitions>
+					<StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+						<Button Content="Обновить" Click="BtnStats_Click" Width="100" Margin="0,0,10,0"/>
+						<Button Content="Сохранить" Click="BtnSave_Click" Width="100"/>
+						<TextBlock x:Name="txtStats" Text="Запросов: 0" VerticalAlignment="Center" Margin="20,0,0,0"/>
+					</StackPanel>
+					<TextBox x:Name="txtChart" Grid.Row="1" IsReadOnly="True"
+                             VerticalScrollBarVisibility="Auto" FontFamily="Consolas"/>
+					<TextBox x:Name="txtLogList" Grid.Row="1" Margin="0,120,0,0" IsReadOnly="True"
+                             VerticalScrollBarVisibility="Auto" FontFamily="Consolas"/>
+				</Grid>
+			</TabItem>
+
+			<!-- POST-ДАННЫЕ -->
+			<TabItem Header="POST-данные">
+				<TextBox x:Name="txtPosts" IsReadOnly="True" VerticalScrollBarVisibility="Auto"
+                         FontFamily="Consolas" Margin="10"/>
+			</TabItem>
+		</TabControl>
+	</Grid>
+</Window>
